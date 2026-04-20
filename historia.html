@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Historia - Hospital San Rafael</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+            rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+        <style>
+            body {
+                font-family: Inter, sans-serif;
+            }
+
+            .nav-link {
+                position: relative;
+                padding: 6px 0;
+            }
+
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -6px;
+                width: 0;
+                height: 2px;
+                background: #1d4ed8;
+                transform: translateX(-50%);
+                transition: 0.3s;
+            }
+
+            .nav-link:hover {
+                color: #1d4ed8;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .card {
+                transition: 0.3s;
+            }
+
+            .card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            p {
+                text-align: justify;
+            }
+            /* RESPONSIVIDAD PARA MÓVILES */
+            @media (max-width: 768px) {
+                /* Ajuste del Navbar: el logo arriba y menú en cuadrícula */
+                #navInner {
+                    flex-direction: column;
+                    padding: 15px;
+                }
+
+                #navInner .flex {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 10px;
+                    margin-top: 15px;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                /* Hero: de 2 columnas a 1 sola */
+                section.grid.md\:grid-cols-2 {
+                    grid-template-columns: 1fr;
+                    padding-top: 40px;
+                    gap: 40px;
+                }
+
+                section h1 {
+                    font-size: 2rem !important;
+                    text-align: center;
+                }
+
+                section p {
+                    text-align: center;
+                }
+
+                section a {
+                    display: block;
+                    text-align: center;
+                }
+
+                /* Misión/Visión/Valores y Servicios: de 3 columnas a 1 sola */
+                .grid.md\:grid-cols-3 {
+                    grid-template-columns: 1fr;
+                }
+
+                /* Especialidades: de 4 columnas a 2 */
+                .grid.md\:grid-cols-4 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                /* Footer: todo centrado y en una columna */
+                footer .grid {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                }
+
+                /* Ajuste de altura para que el Navbar no tape el Hero */
+                .h-24 {
+                    height: 180px;
+                }
+            }
+            section .grid.md\:grid-cols-2 > div:last-child {
+    height: 100%;
+}
+
+section .grid.md\:grid-cols-2 img {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+            
+        </style>
+    </head>
+
+    <body class="bg-slate-50 text-slate-800">
+        <nav
+            id="navbar"
+            class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b z-50 transition-all duration-300">
+            <div class="max-w-7xl mx-auto flex justify-between items-center px-10 py-5">
+                <h1 class="text-2xl font-bold text-blue-700">Hospital San Rafael</h1>
+
+                <div class="flex gap-9 text-sm font-medium text-slate-700">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="historia.html" class="nav-link">Historia</a>
+                    <a href="servicios.html" class="nav-link">Servicios</a>
+                    <a href="medicos.html" class="nav-link">Médicos</a>
+                    <a href="citas.html" class="nav-link">Citas</a>
+                    <a href="archivo-clinico.html" class="nav-link">Archivo</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="h-24"></div>
+
+<section class="min-h-screen flex items-start pt-32 pb-16">
+    <div class="max-w-6xl mx-auto px-10 w-full">
+
+        <!-- TÍTULO -->
+        <h1 class="text-4xl font-bold text-blue-900 mb-12 text-center">
+            Nuestra Historia Institucional
+        </h1>
+
+        <!-- CONTENIDO -->
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+
+            <!-- TEXTO -->
+            <div class="space-y-5 text-base leading-relaxed">
+                <p class="text-slate-700">
+                    El Hospital San Rafael fue fundado en el año 2005 como una clínica comunitaria con el propósito
+                        de brindar atención médica accesible, ética y de calidad a la población. Desde sus inicios, la
+                        institución ha mantenido un enfoque centrado en el paciente, priorizando el trato humano y la
+                        excelencia médica.
+
+                </p>
+
+                <p class="text-slate-700">
+                     A medida que la demanda de servicios de salud aumentó, el hospital inició un proceso de
+                        crecimiento estratégico, ampliando sus instalaciones y fortaleciendo su equipo médico con
+                        especialistas en distintas áreas clínicas.
+                </p>
+
+                <p class="text-slate-700">
+                    La incorporación de tecnología médica avanzada ha sido clave en su evolución, permitiendo
+                        diagnósticos más precisos y tratamientos más efectivos, lo que ha contribuido significativamente
+                        a mejorar la calidad de vida de los pacientes.
+                </p>
+
+                <p class="text-slate-700">
+                     En la actualidad, el Hospital San Rafael se posiciona como una institución de referencia en el
+                        sector salud, destacándose por su innovación, infraestructura moderna y compromiso continuo con
+                        la atención integral.
+                </p>
+            </div>
+
+            <!-- IMAGEN -->
+            <div class="h-[500px] rounded-2xl overflow-hidden shadow-xl">
+                <img
+                    src="https://fppchile.org/wp-content/uploads/2023/12/Fotos-para-noticias-2023-12-11T153237.313.png"
+                    class="w-full h-full object-cover"
+                />
+            </div>
+
+        </div>
+    </div>
+</section>
+        <!-- TIMELINE -->
+        <section class="bg-white py-20">
+            <div class="max-w-6xl mx-auto px-10">
+                <h2 class="text-2xl font-bold text-blue-700 text-center mb-16">
+                    Evolución y Crecimiento Institucional
+                </h2>
+
+                <div class="relative">
+                    <!-- línea corregida -->
+                    <div class="absolute top-5 left-0 w-full h-1 bg-blue-200 z-0"></div>
+
+                    <div class="grid md:grid-cols-5 gap-10 text-center relative z-10">
+                        <div>
+                            <div
+                                class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center mx-auto">
+                                1
+                            </div>
+                            <p class="mt-4 font-bold text-blue-700">2005</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Inicio como clínica comunitaria enfocada en atención básica y servicios de urgencia.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div
+                                class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center mx-auto">
+                                2
+                            </div>
+                            <p class="mt-4 font-bold text-blue-700">2010</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Expansión del área de urgencias con atención continua las 24 horas.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div
+                                class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center mx-auto">
+                                3
+                            </div>
+                            <p class="mt-4 font-bold text-blue-700">2015</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Implementación de equipos de diagnóstico por imagen y laboratorio avanzado.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div
+                                class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center mx-auto">
+                                4
+                            </div>
+                            <p class="mt-4 font-bold text-blue-700">2020</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Digitalización de expedientes clínicos y optimización de procesos hospitalarios.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div
+                                class="w-12 h-12 bg-blue-700 text-white rounded-full flex items-center justify-center mx-auto">
+                                5
+                            </div>
+                            <p class="mt-4 font-bold text-blue-700">2026</p>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Consolidación como hospital moderno con múltiples especialidades médicas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPROMISO CON LA COMUNIDAD -->
+        <section class="py-20 bg-slate-50">
+            <div class="max-w-6xl mx-auto px-10">
+                <h2 class="text-2xl font-bold text-blue-700 text-center mb-12">Compromiso con la Comunidad</h2>
+
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="bg-white p-8 rounded-xl shadow-md card text-center">
+                        <i data-lucide="users" class="mx-auto mb-4 text-blue-700"></i>
+                        <h3 class="font-bold text-lg mb-3">Jornadas Médicas</h3>
+                        <p class="text-slate-600 text-sm">
+                            Organizamos campañas de salud preventiva, consultas gratuitas y brigadas médicas en zonas
+                            vulnerables.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-md card text-center">
+                        <i data-lucide="graduation-cap" class="mx-auto mb-4 text-blue-700"></i>
+                        <h3 class="font-bold text-lg mb-3">Educación en Salud</h3>
+                        <p class="text-slate-600 text-sm">
+                            Impartimos talleres y conferencias sobre prevención de enfermedades y promoción del
+                            bienestar.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-md card text-center">
+                        <i data-lucide="heart" class="mx-auto mb-4 text-blue-700"></i>
+                        <h3 class="font-bold text-lg mb-3">Responsabilidad Social</h3>
+                        <p class="text-slate-600 text-sm">
+                            Colaboramos con instituciones y fundaciones para ampliar el acceso a servicios médicos de
+                            calidad.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-3 gap-10 text-sm">
+                <!-- INFO -->
+                <div>
+                    <h3 class="text-blue-700 font-bold text-lg mb-4">Hospital San Rafael</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Brindamos atención médica integral con tecnología moderna y calidad humana, comprometidos con la
+                        salud de nuestros pacientes.
+                    </p>
+                </div>
+
+                <!-- CONTACTO -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Contacto</h3>
+                    <p class="text-slate-600">📍 Ciudad de México</p>
+                    <p class="text-slate-600 mt-2">📞 +52 55 1234 5678</p>
+                    <p class="text-slate-600 mt-2">✉️ contacto@sanrafael.com</p>
+                </div>
+
+                <!-- NAVEGACIÓN -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Enlaces rápidos</h3>
+                    <div class="flex flex-col gap-2 text-slate-600">
+                        <a href="index.html" class="hover:text-blue-700">Inicio</a>
+                        <a href="servicios.html" class="hover:text-blue-700">Servicios</a>
+                        <a href="medicos.html" class="hover:text-blue-700">Médicos</a>
+                        <a href="citas.html" class="hover:text-blue-700">Citas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPY -->
+            <div class="text-center text-slate-400 text-xs mt-10">
+                © 2026 Hospital San Rafael — Todos los derechos reservados
+            </div>
+        </footer>
+        <script>
+            lucide.createIcons();
+
+            // navbar scroll
+            let lastScroll = 0;
+            const navbar = document.getElementById("navbar");
+
+            window.addEventListener("scroll", () => {
+                const current = window.pageYOffset;
+
+                if (current > lastScroll && current > 80) {
+                    navbar.style.transform = "translateY(-100%)";
+                } else {
+                    navbar.style.transform = "translateY(0)";
+                }
+
+                lastScroll = current;
+            });
+        </script>
+    </body>
+</html>

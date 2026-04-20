@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Citas - Hospital San Gabriel</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+            rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+        <style>
+            body {
+                font-family: Inter, sans-serif;
+            }
+
+            .nav-link {
+                position: relative;
+                padding: 6px 0;
+                transition: 0.3s;
+            }
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -6px;
+                width: 0;
+                height: 2px;
+                background: #1d4ed8;
+                transform: translateX(-50%);
+                transition: 0.3s;
+            }
+            .nav-link:hover {
+                color: #1d4ed8;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .fade {
+                animation: fade 0.7s ease forwards;
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            @keyframes fade {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .card {
+                transition: 0.3s;
+            }
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            }
+            /* RESPONSIVIDAD PARA MÓVILES */
+            @media (max-width: 768px) {
+                #navInner {
+                    flex-direction: column;
+                    padding: 15px;
+                }
+
+                #navInner .flex {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 10px;
+                    margin-top: 15px;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                section.grid.md\:grid-cols-2 {
+                    grid-template-columns: 1fr;
+                    padding-top: 40px;
+                    gap: 40px;
+                }
+
+                section h1 {
+                    font-size: 2rem !important;
+                    text-align: center;
+                }
+
+                section p {
+                    text-align: center;
+                }
+
+                section a {
+                    display: block;
+                    text-align: center;
+                }
+
+                .grid.md\:grid-cols-3 {
+                    grid-template-columns: 1fr;
+                }
+
+                .grid.md\:grid-cols-4 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                footer .grid {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                }
+
+                .h-24 {
+                    height: 180px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="bg-slate-50 text-slate-800">
+        <!-- NAVBAR -->
+        <nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b z-50">
+            <div class="max-w-7xl mx-auto flex justify-between items-center px-10 py-5">
+                <h1 class="text-2xl font-bold text-blue-700">Hospital San Gabriel</h1>
+
+                <div class="flex gap-9 text-sm font-medium text-slate-700">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="historia.html" class="nav-link">Historia</a>
+                    <a href="servicios.html" class="nav-link">Servicios</a>
+                    <a href="medicos.html" class="nav-link">Médicos</a>
+                    <a href="citas.html" class="nav-link">Citas</a>
+                    <a href="archivo-clinico.html" class="nav-link">Archivo</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="h-24"></div>
+
+        <!-- HEADER -->
+        <section class="max-w-4xl mx-auto px-10 text-center fade">
+            <h2 class="text-4xl font-bold text-blue-700">Agendar Cita Médica</h2>
+            <p class="text-slate-600 mt-3">
+                Completa el formulario para programar tu consulta. Nuestro personal confirmará tu cita en breve.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-4 mt-8">
+                <div class="bg-white p-4 border rounded-xl card">
+                    <i data-lucide="calendar" class="mx-auto text-blue-700"></i>
+                    <p class="font-semibold mt-2">Agenda rápida</p>
+                    <p class="text-sm text-slate-500">Sin filas</p>
+                </div>
+
+                <div class="bg-white p-4 border rounded-xl card">
+                    <i data-lucide="clock" class="mx-auto text-blue-700"></i>
+                    <p class="font-semibold mt-2">Horarios flexibles</p>
+                    <p class="text-sm text-slate-500">Elige hora</p>
+                </div>
+
+                <div class="bg-white p-4 border rounded-xl card">
+                    <i data-lucide="shield" class="mx-auto text-blue-700"></i>
+                    <p class="font-semibold mt-2">Atención segura</p>
+                    <p class="text-sm text-slate-500">Datos protegidos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section class="max-w-3xl mx-auto mt-10 bg-white p-10 rounded-xl border shadow-sm fade">
+            <form id="formCita" class="grid md:grid-cols-2 gap-4">
+                <input name="nombre" placeholder="Nombre completo" required class="border p-3 rounded" />
+                <input name="telefono" placeholder="Teléfono" required class="border p-3 rounded" />
+                <input name="correo" placeholder="Correo electrónico" class="border p-3 rounded" />
+
+                <select name="especialidad" id="especialidad" class="border p-3 rounded">
+                    <option value="">Especialidad</option>
+                    <option>Cardiología</option>
+                    <option>Pediatría</option>
+                    <option>Ginecología</option>
+                    <option>Medicina general</option>
+                </select>
+
+                <select name="doctor" id="doctor" class="border p-3 rounded md:col-span-2">
+                    <option>Seleccionar médico</option>
+                </select>
+
+                <input type="date" name="fecha" class="border p-3 rounded" />
+                <input type="time" name="hora" class="border p-3 rounded" />
+
+                <textarea
+                    name="motivo"
+                    placeholder="Motivo de la consulta"
+                    class="border p-3 rounded md:col-span-2"></textarea>
+
+                <button
+                    class="bg-blue-700 text-white p-3 rounded md:col-span-2 hover:bg-blue-800 transition duration-300">
+                    Confirmar Cita
+                </button>
+            </form>
+        </section>
+        <br /><br />
+        <!-- FOOTER -->
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-3 gap-10 text-sm">
+                <!-- INFO -->
+                <div>
+                    <h3 class="text-blue-700 font-bold text-lg mb-4">Hospital San Rafael</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Brindamos atención médica integral con tecnología moderna y calidad humana, comprometidos con la
+                        salud de nuestros pacientes.
+                    </p>
+                </div>
+
+                <!-- CONTACTO -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Contacto</h3>
+                    <p class="text-slate-600">📍 Ciudad de México</p>
+                    <p class="text-slate-600 mt-2">📞 +52 55 1234 5678</p>
+                    <p class="text-slate-600 mt-2">✉️ contacto@sanrafael.com</p>
+                </div>
+
+                <!-- NAVEGACIÓN -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Enlaces rápidos</h3>
+                    <div class="flex flex-col gap-2 text-slate-600">
+                        <a href="index.html" class="hover:text-blue-700">Inicio</a>
+                        <a href="servicios.html" class="hover:text-blue-700">Servicios</a>
+                        <a href="medicos.html" class="hover:text-blue-700">Médicos</a>
+                        <a href="citas.html" class="hover:text-blue-700">Citas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPY -->
+            <div class="text-center text-slate-400 text-xs mt-10">
+                © 2026 Hospital San Rafael — Todos los derechos reservados
+            </div>
+        </footer>
+        <script>
+            lucide.createIcons();
+
+            // DOCTORES POR ESPECIALIDAD
+            const doctores = {
+                Cardiología: ["Dr. Juan Pérez", "Dra. Laura Gómez", "Dr. Roberto Díaz", "Dr. Andrés Molina"],
+                Pediatría: ["Dra. Ana López", "Dr. Miguel Torres", "Dra. Sofía Ramírez", "Dra. Daniela Flores"],
+                Ginecología: ["Dra. María Hernández", "Dra. Fernanda Ruiz", "Dra. Paula Méndez", "Dra. Karla Jiménez"],
+                "Medicina general": ["Dr. Luis Martínez", "Dra. Elena Vargas", "Dr. Jorge Ramírez", "Dr. Ricardo Gómez"]
+            };
+
+            const especialidad = document.getElementById("especialidad");
+            const doctorSelect = document.getElementById("doctor");
+
+            especialidad.addEventListener("change", () => {
+                const seleccion = especialidad.value;
+                doctorSelect.innerHTML = "<option>Seleccionar médico</option>";
+
+                if (doctores[seleccion]) {
+                    doctores[seleccion].forEach((doc) => {
+                        doctorSelect.innerHTML += `<option>${doc}</option>`;
+                    });
+                }
+            });
+
+            // CONEXIÓN GOOGLE SHEETS
+            const URL =
+                "https://script.google.com/macros/s/AKfycbzNp-5ndkHBOEH6C9a5e0stFn_C3qONEUDS36Y_Ce5LfgOq-Leu_NIrjW4eP_BixLn5CA/exec";
+
+            const form = document.getElementById("formCita");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const data = {
+                    nombre: form.nombre.value,
+                    telefono: form.telefono.value,
+                    correo: form.correo.value,
+                    especialidad: form.especialidad.value,
+                    doctor: form.doctor.value,
+                    fecha: form.fecha.value,
+                    hora: form.hora.value,
+                    motivo: form.motivo.value
+                };
+                if (!data.nombre || !data.telefono || !data.especialidad) {
+                    alert("Completa los campos obligatorios");
+                    return;
+                }
+                try {
+                    const res = await fetch(URL, {
+                        method: "POST",
+                        body: JSON.stringify(data)
+                    });
+
+                    const text = await res.text();
+                    console.log(text);
+
+                    alert("Cita guardada correctamente ✅");
+                    form.reset();
+                } catch (error) {
+                    alert("Error al guardar ❌");
+                    console.error(error);
+                }
+            });
+        </script>
+    </body>
+</html>

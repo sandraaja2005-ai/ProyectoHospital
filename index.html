@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Hospital San Rafael</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+            rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+        <style>
+body {
+    font-family: Inter, sans-serif;
+}
+
+/* fade */
+.fade {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: fade 0.8s ease forwards;
+}
+
+@keyframes fade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* cards */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* NAV HOVER */
+.nav-link {
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background-color: #1d4ed8;
+    transform: translateX(-50%);
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #1d4ed8;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* NAV */
+#navbar {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+@media (max-width: 768px) {
+
+    #navInner {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    #navInner .flex {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 15px;
+        width: 100%;
+        text-align: center;
+    }
+
+    section.grid.md\:grid-cols-2 {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+        gap: 40px;
+    }
+
+    section h1 {
+        font-size: 2rem !important;
+        text-align: center;
+    }
+
+    section p {
+        text-align: center;
+    }
+
+    section a {
+        display: block;
+        text-align: center;
+    }
+
+    .grid.md\:grid-cols-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid.md\:grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer .grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .h-24 {
+        height: 180px;
+    }
+}
+
+@media (min-height: 700px) {
+
+    section.max-w-7xl.mx-auto {
+        min-height: calc(100vh - 96px);
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    section.max-w-7xl.mx-auto h1 {
+        font-size: 3.5rem !important;
+        line-height: 1.2;
+    }
+
+    section.max-w-7xl.mx-auto p {
+        font-size: 1.25rem;
+    }
+
+    section.max-w-7xl.mx-auto a {
+        font-size: 1.1rem;
+        padding: 14px 36px;
+    }
+
+    section.max-w-7xl.mx-auto img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 1rem;
+        display: block;
+    }
+
+    section.max-w-7xl.mx-auto .rounded-2xl {
+        display: block;
+    }
+}
+        </style>
+    </head>
+
+    <body class="bg-slate-50 text-slate-800">
+        <!-- NAVBAR -->
+        <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b">
+            <div
+    id="navInner"
+    class="max-w-7xl mx-auto flex justify-between items-center px-12 py-7 transition-all duration-300">
+                <h1 id="logo" class="text-3xl font-bold text-blue-700 transition-all duration-300">
+                    Hospital San Rafael
+                </h1>
+
+                <div class="flex gap-9 text-sm text-slate-700 font-medium">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="historia.html" class="nav-link">Historia</a>
+                    <a href="servicios.html" class="nav-link">Servicios</a>
+                    <a href="medicos.html" class="nav-link">Médicos</a>
+                    <a href="citas.html" class="nav-link">Citas</a>
+                    <a href="archivo-clinico.html" class="nav-link">Archivo</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="h-28"></div>
+
+        <!-- HERO -->
+        <section class="max-w-7xl mx-auto px-10 py-20 grid md:grid-cols-2 gap-16 items-center fade">
+            <div>
+                <h1 class="text-5xl font-bold text-slate-900 leading-tight">
+                    Atención médica integral<br />
+                    <span class="text-blue-700">con tecnología y calidad humana</span>
+                </h1>
+
+                <p class="mt-6 text-lg text-slate-600 leading-relaxed text-justify">
+                    El Hospital San Rafael es una institución dedicada a brindar servicios médicos integrales, con
+                    especialistas certificados, tecnología moderna y atención continua enfocada en el bienestar del
+                    paciente.
+                </p>
+
+                <a
+                    href="citas.html"
+                    class="inline-block mt-8 bg-blue-700 text-white px-8 py-3 rounded-xl hover:bg-blue-800 transition">
+                    Agendar cita
+                </a>
+            </div>
+<div class="overflow-hidden rounded-2xl shadow-lg bg-transparent">
+    <img
+        src="https://fppchile.org/wp-content/uploads/2023/12/Fotos-para-noticias-2023-12-11T153237.313.png"
+        class="w-full h-[500px] object-cover block" />
+</div>
+        </section>
+
+        <section class="bg-white py-20">
+            <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-3 gap-8 fade">
+                <!-- MISIÓN -->
+                <div class="p-8 border rounded-xl card text-center">
+                    <i data-lucide="heart-pulse" class="w-10 h-10 text-blue-700 mx-auto"></i>
+                    <h3 class="text-blue-700 font-bold text-lg mt-4">Misión</h3>
+                    <p class="mt-4 text-slate-600 text-justify">
+                        Brindar atención médica segura, humana y eficiente garantizando el bienestar del paciente.
+                    </p>
+                </div>
+
+                <!-- VISIÓN -->
+                <div class="p-8 border rounded-xl card text-center">
+                    <i data-lucide="eye" class="w-10 h-10 text-blue-700 mx-auto"></i>
+                    <h3 class="text-blue-700 font-bold text-lg mt-4">Visión</h3>
+                    <p class="mt-4 text-slate-600 text-justify">
+                        Ser un hospital líder en la región con excelencia médica e innovación tecnológica.
+                    </p>
+                </div>
+
+                <!-- VALORES -->
+                <div class="p-8 border rounded-xl card text-center">
+                    <i data-lucide="shield-check" class="w-10 h-10 text-blue-700 mx-auto"></i>
+                    <h3 class="text-blue-700 font-bold text-lg mt-4">Valores</h3>
+                    <p class="mt-4 text-slate-600 text-justify">
+                        Ética, responsabilidad, respeto, empatía y compromiso con la salud.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-10">
+                <h2 class="text-3xl font-bold text-slate-900 text-center mb-12 fade">Servicios hospitalarios</h2>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 border rounded-xl card">
+                        <div class="flex items-center gap-3 text-blue-700 font-semibold text-lg">
+                            <i data-lucide="activity" class="w-6 h-6"></i>
+                            Urgencias 24/7
+                        </div>
+                        <p class="mt-4 text-slate-600 text-sm text-justify">
+                            Atención inmediata para emergencias médicas críticas con personal especializado.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 border rounded-xl card">
+                        <div class="flex items-center gap-3 text-blue-700 font-semibold text-lg">
+                            <i data-lucide="flask-conical" class="w-6 h-6"></i>
+                            Laboratorio clínico
+                        </div>
+                        <p class="mt-4 text-slate-600 text-sm text-justify">
+                            Análisis clínicos completos con resultados confiables y rápidos.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 border rounded-xl card">
+                        <div class="flex items-center gap-3 text-blue-700 font-semibold text-lg">
+                            <i data-lucide="scan-line" class="w-6 h-6"></i>
+                            Diagnóstico por imagen
+                        </div>
+                        <p class="mt-4 text-slate-600 text-sm">Estudios avanzados como rayos X y ultrasonido.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESPECIALIDADES -->
+        <section class="bg-white py-20">
+            <div class="max-w-7xl mx-auto px-10 text-center fade">
+                <h2 class="text-3xl font-bold text-slate-900 mb-10">Especialidades médicas</h2>
+
+                <p class="text-slate-600 mb-12 max-w-3xl mx-auto">
+                    Contamos con especialistas en diversas ramas médicas para atención integral y profesional.
+                </p>
+
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="p-6 bg-slate-50 border rounded-xl card flex flex-col items-center">
+                        <i data-lucide="heart-pulse" class="w-6 h-6 text-blue-700"></i>
+                        <p class="font-semibold mt-3">Cardiología</p>
+                        <p class="text-sm text-slate-500">Corazón</p>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 border rounded-xl card flex flex-col items-center">
+                        <i data-lucide="baby" class="w-6 h-6 text-blue-700"></i>
+                        <p class="font-semibold mt-3">Pediatría</p>
+                        <p class="text-sm text-slate-500">Infantil</p>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 border rounded-xl card flex flex-col items-center">
+                        <i data-lucide="venus" class="w-6 h-6 text-blue-700"></i>
+                        <p class="font-semibold mt-3">Ginecología</p>
+                        <p class="text-sm text-slate-500">Femenina</p>
+                    </div>
+
+                    <div class="p-6 bg-slate-50 border rounded-xl card flex flex-col items-center">
+                        <i data-lucide="scissors" class="w-6 h-6 text-blue-700"></i>
+                        <p class="font-semibold mt-3">Cirugía</p>
+                        <p class="text-sm text-slate-500">Procedimientos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-3 gap-10 text-sm">
+                <!-- INFO -->
+                <div>
+                    <h3 class="text-blue-700 font-bold text-lg mb-4">Hospital San Rafael</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Brindamos atención médica integral con tecnología moderna y calidad humana, comprometidos con la
+                        salud de nuestros pacientes.
+                    </p>
+                </div>
+
+                <!-- CONTACTO -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Contacto</h3>
+                    <p class="text-slate-600">📍 Ciudad de México</p>
+                    <p class="text-slate-600 mt-2">📞 +52 55 1234 5678</p>
+                    <p class="text-slate-600 mt-2">✉️ contacto@sanrafael.com</p>
+                </div>
+
+                <!-- NAVEGACIÓN -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Enlaces rápidos</h3>
+                    <div class="flex flex-col gap-2 text-slate-600">
+                        <a href="index.html" class="hover:text-blue-700">Inicio</a>
+                        <a href="servicios.html" class="hover:text-blue-700">Servicios</a>
+                        <a href="medicos.html" class="hover:text-blue-700">Médicos</a>
+                        <a href="citas.html" class="hover:text-blue-700">Citas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPY -->
+            <div class="text-center text-slate-400 text-xs mt-10">
+                © 2026 Hospital San Rafael — Todos los derechos reservados
+            </div>
+        </footer>
+
+        <!-- ICONOS -->
+        <script>
+            lucide.createIcons();
+        </script>
+
+        <!-- NAV SCROLL HIDE -->
+        <script>
+            let lastScroll = 0;
+            const navbar = document.getElementById("navbar");
+
+            window.addEventListener("scroll", () => {
+                const currentScroll = window.pageYOffset;
+
+                if (currentScroll > lastScroll && currentScroll > 80) {
+                    navbar.style.transform = "translateY(-100%)";
+                } else {
+                    navbar.style.transform = "translateY(0)";
+                }
+
+                lastScroll = currentScroll;
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Archivo Clínico - Hospital San Gabriel</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+            rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://unpkg.com/lucide@latest"></script>
+
+        <style>
+            body {
+                font-family: Inter, sans-serif;
+            }
+
+            .nav-link {
+                position: relative;
+            }
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -6px;
+                width: 0;
+                height: 2px;
+                background: #1d4ed8;
+                transform: translateX(-50%);
+                transition: 0.3s;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            .fade {
+                animation: fade 0.6s ease forwards;
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            @keyframes fade {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .input-box {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border: 1px solid #e2e8f0;
+                padding: 12px;
+                border-radius: 10px;
+                transition: 0.3s;
+                background: white;
+            }
+            .input-box:focus-within {
+                border-color: #1d4ed8;
+                box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.1);
+            }
+
+            .section-title {
+                font-weight: 600;
+                color: #1d4ed8;
+                margin-bottom: 10px;
+            }
+            .card {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .card:hover {
+                transform: translateY(-6px) scale(1.02);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            }
+            .card i {
+                transition: 0.3s;
+            }
+            .card:hover i {
+                transform: scale(1.2);
+            }
+            @media (max-width: 768px) {
+                #navInner {
+                    flex-direction: column;
+                    padding: 15px;
+                }
+
+                #navInner .flex {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 10px;
+                    margin-top: 15px;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                section.grid.md\:grid-cols-2 {
+                    grid-template-columns: 1fr;
+                    padding-top: 40px;
+                    gap: 40px;
+                }
+
+                section h1 {
+                    font-size: 2rem !important;
+                    text-align: center;
+                }
+
+                section p {
+                    text-align: center;
+                }
+
+                section a {
+                    display: block;
+                    text-align: center;
+                }
+
+                .grid.md\:grid-cols-3 {
+                    grid-template-columns: 1fr;
+                }
+
+                .grid.md\:grid-cols-4 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                footer .grid {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                }
+
+                .h-24 {
+                    height: 180px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="bg-slate-50 text-slate-800">
+        <!-- NAV -->
+        <nav class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b z-50">
+            <div class="max-w-7xl mx-auto flex justify-between items-center px-10 py-5">
+                <h1 class="text-2xl font-bold text-blue-700">Hospital San Gabriel</h1>
+                <div class="flex gap-9 text-sm text-slate-700">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="servicios.html" class="nav-link">Servicios</a>
+                    <a href="medicos.html" class="nav-link">Médicos</a>
+                    <a href="citas.html" class="nav-link">Citas</a>
+                    <a href="archivo-clinico.html" class="nav-link">Archivo</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="h-24"></div>
+        <!-- HEADER -->
+        <section class="max-w-4xl mx-auto px-10 text-center fade">
+            <h2 class="text-4xl font-bold text-blue-700">Archivo Clínico</h2>
+
+            <p class="text-slate-600 mt-3">
+                Registro médico del paciente. Información utilizada para seguimiento clínico y control hospitalario.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-4 mt-8">
+                <div class="bg-white p-4 border rounded-xl card">
+                    <i data-lucide="user" class="mx-auto text-blue-700"></i>
+                    <p class="font-semibold mt-2">Datos personales</p>
+                    <p class="text-sm text-slate-500">Identificación</p>
+                </div>
+
+                <div class="bg-white p-4 border rounded-xl card">
+                    <i data-lucide="activity" class="mx-auto text-blue-700"></i>
+                    <p class="font-semibold mt-2">Estado clínico</p>
+                    <p class="text-sm text-slate-500">Condición médica</p>
+                </div>
+
+                <div class="bg-white p-4 border rounded-xl card">
+                    <i data-lucide="file-text" class="mx-auto text-blue-700"></i>
+                    <p class="font-semibold mt-2">Historial</p>
+                    <p class="text-sm text-slate-500">Antecedentes</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM -->
+        <section class="max-w-5xl mx-auto mt-10 bg-white p-10 rounded-xl border shadow fade">
+            <form id="formArchivo" class="space-y-8">
+                <!-- DATOS PERSONALES -->
+                <div>
+                    <h3 class="section-title">Datos personales</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-box">
+                            <i data-lucide="user"></i>
+                            <input id="nombre" class="w-full outline-none" placeholder="Nombre completo" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="hash"></i>
+                            <input id="edad" class="w-full outline-none" placeholder="Edad" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="venus-mars"></i>
+                            <input id="sexo" class="w-full outline-none" placeholder="Sexo" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="phone"></i>
+                            <input id="telefono" class="w-full outline-none" placeholder="Teléfono" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTACTO -->
+                <div>
+                    <h3 class="section-title">Información de contacto</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-box">
+                            <i data-lucide="mail"></i>
+                            <input id="correo" class="w-full outline-none" placeholder="Correo" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="map-pin"></i>
+                            <input id="direccion" class="w-full outline-none" placeholder="Dirección" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATOS MÉDICOS -->
+                <div>
+                    <h3 class="section-title">Datos médicos</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-box">
+                            <i data-lucide="weight"></i>
+                            <input id="peso" class="w-full outline-none" placeholder="Peso (kg)" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="ruler"></i>
+                            <input id="estatura" class="w-full outline-none" placeholder="Estatura (cm)" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="droplets"></i>
+                            <input id="sangre" class="w-full outline-none" placeholder="Tipo de sangre" />
+                        </div>
+
+                        <div class="input-box">
+                            <i data-lucide="alert-triangle"></i>
+                            <input id="alergias" class="w-full outline-none" placeholder="Alergias" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTORIAL -->
+                <div>
+                    <h3 class="section-title">Historial clínico</h3>
+
+                    <textarea class="w-full border p-3 rounded mb-3" placeholder="Enfermedades previas"></textarea>
+                    <textarea class="w-full border p-3 rounded mb-3" placeholder="Historial médico"></textarea>
+                    <textarea class="w-full border p-3 rounded" placeholder="Medicamentos actuales"></textarea>
+                </div>
+
+                <!-- BOTÓN -->
+                <button
+                    type="submit"
+                    class="w-full bg-blue-700 text-white p-3 rounded-lg hover:bg-blue-800 transition shadow">
+                    Guardar Archivo Clínico
+                </button>
+            </form>
+        </section>
+
+        <br /><br />
+
+               <!-- FOOTER -->
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-3 gap-10 text-sm">
+                <!-- INFO -->
+                <div>
+                    <h3 class="text-blue-700 font-bold text-lg mb-4">Hospital San Rafael</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Brindamos atención médica integral con tecnología moderna y calidad humana, comprometidos con la
+                        salud de nuestros pacientes.
+                    </p>
+                </div>
+
+                <!-- CONTACTO -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Contacto</h3>
+                    <p class="text-slate-600">📍 Ciudad de México</p>
+                    <p class="text-slate-600 mt-2">📞 +52 55 1234 5678</p>
+                    <p class="text-slate-600 mt-2">✉️ contacto@sanrafael.com</p>
+                </div>
+
+                <!-- NAVEGACIÓN -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Enlaces rápidos</h3>
+                    <div class="flex flex-col gap-2 text-slate-600">
+                        <a href="index.html" class="hover:text-blue-700">Inicio</a>
+                        <a href="servicios.html" class="hover:text-blue-700">Servicios</a>
+                        <a href="medicos.html" class="hover:text-blue-700">Médicos</a>
+                        <a href="citas.html" class="hover:text-blue-700">Citas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPY -->
+            <div class="text-center text-slate-400 text-xs mt-10">
+                © 2026 Hospital San Rafael — Todos los derechos reservados
+            </div>
+        </footer>
+
+        <script>
+            lucide.createIcons();
+
+            const URL =
+                "https://script.google.com/macros/s/AKfycbyo_F8QpPrnO-VlqwVzl6bmFShnNQPoZGs6-cUcTM6lcZ1mLRK4_RWARCDoJ2Y6acyF/exec"; // 🔥 pega tu link
+
+            const form = document.getElementById("formArchivo");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const data = {
+                    nombre: nombre.value,
+                    edad: edad.value,
+                    sexo: sexo.value,
+                    telefono: telefono.value,
+                    correo: correo.value,
+                    direccion: direccion.value,
+                    peso: peso.value,
+                    estatura: estatura.value,
+                    sangre: sangre.value,
+                    alergias: alergias.value
+                };
+
+                if (!data.nombre || !data.edad || !data.sexo) {
+                    alert("Completa los campos obligatorios");
+                    return;
+                }
+
+                try {
+                    await fetch(URL, {
+                        method: "POST",
+                        body: JSON.stringify(data)
+                    });
+
+                    alert("Guardado correctamente ✅");
+                    form.reset();
+                } catch (error) {
+                    alert("Error al guardar ❌");
+                    console.error(error);
+                }
+            });
+        </script>
+    </body>
+</html>

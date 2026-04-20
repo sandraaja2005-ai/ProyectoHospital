@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="css/style.css" />
+        <title>Médicos</title>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+            rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <style>
+            body {
+                font-family: Inter, sans-serif;
+            }
+
+            .card {
+                transition: 0.25s;
+            }
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .nav-link {
+                position: relative;
+            }
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: -6px;
+                width: 0;
+                height: 2px;
+                background: #1d4ed8;
+                transform: translateX(-50%);
+                transition: 0.3s;
+            }
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+            #navbar {
+                transition: transform 0.3s ease;
+            }
+
+            @media (max-width: 768px) {
+                /* Ajuste del Navbar: el logo arriba y menú en cuadrícula */
+                #navInner {
+                    flex-direction: column;
+                    padding: 15px;
+                }
+
+                #navInner .flex {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 10px;
+                    margin-top: 15px;
+                    width: 100%;
+                    text-align: center;
+                }
+
+                /* Hero: de 2 columnas a 1 sola */
+                section.grid.md\:grid-cols-2 {
+                    grid-template-columns: 1fr;
+                    padding-top: 40px;
+                    gap: 40px;
+                }
+
+                section h1 {
+                    font-size: 2rem !important;
+                    text-align: center;
+                }
+
+                section p {
+                    text-align: center;
+                }
+
+                section a {
+                    display: block;
+                    text-align: center;
+                }
+
+                .grid.md\:grid-cols-3 {
+                    grid-template-columns: 1fr;
+                }
+
+                .grid.md\:grid-cols-4 {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                footer .grid {
+                    grid-template-columns: 1fr;
+                    text-align: center;
+                }
+
+                .h-24 {
+                    height: 180px;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="bg-slate-50 text-slate-800">
+        <!-- NAV -->
+        <nav id="navbar" class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md border-b z-50">
+            <div class="max-w-7xl mx-auto flex justify-between items-center px-10 py-5">
+                <h1 class="text-2xl font-bold text-blue-700">Hospital San Rafael</h1>
+
+                <div class="flex gap-9 text-sm text-slate-700">
+                    <a href="index.html" class="nav-link">Inicio</a>
+                    <a href="historia.html" class="nav-link">Historia</a>
+                    <a href="servicios.html" class="nav-link">Servicios</a>
+                    <a href="medicos.html" class="nav-link">Médicos</a>
+                    <a href="citas.html" class="nav-link">Citas</a>
+                    <a href="archivo-clinico.html" class="nav-link">Archivo</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="h-24"></div>
+
+        <section class="max-w-7xl mx-auto px-10 py-16">
+            <h1 class="text-4xl font-bold text-blue-700 mb-10">Equipo Médico Especializado</h1>
+
+            <!-- CARDIOLOGÍA -->
+            <h2 class="text-xl font-bold text-blue-700 mb-4">Cardiología</h2>
+            <div class="grid md:grid-cols-4 gap-6 mb-10">
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://sanlucashospital.mx/pic/fotoDoctor/rodolfo_robles_diaz.jpg"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Juan Pérez</h3>
+                    <p class="text-blue-700 text-sm">Cardiólogo</p>
+                    <button onclick="openModal('Dr. Juan Pérez','Cardiología')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://uvn-brightspot.s3.amazonaws.com/assets/vixes/btg/series.batanga.com/files/9-despedidas-muy-controversiales-de-Greys-Anatomy-1.jpg"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Laura Gómez</h3>
+                    <p class="text-blue-700 text-sm">Cardióloga</p>
+                    <button onclick="openModal('Dra. Laura Gómez','Cardiología')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://clinicavidaplus.com/wp-content/uploads/2025/09/doctor-mockup.png"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Roberto Díaz</h3>
+                    <p class="text-blue-700 text-sm">Cardiólogo</p>
+                    <button onclick="openModal('Dr. Roberto Díaz','Cardiología')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo_qbvqD898mE3T1hp3LVS18JRHktUWNYlFw&s"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Andrés Molina</h3>
+                    <p class="text-blue-700 text-sm">Cardiólogo</p>
+                    <button onclick="openModal('Dr. Andrés Molina','Cardiología')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+            </div>
+
+            <!-- PEDIATRÍA -->
+            <h2 class="text-xl font-bold text-blue-700 mb-4">Pediatría</h2>
+            <div class="grid md:grid-cols-4 gap-6 mb-10">
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://pixel-p3.s3.us-east-1.amazonaws.com/doctor/avatar/889a7692/889a7692-ff8e-4abd-b74d-ece3e740cfbd_medium_square.jpg"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Ana López</h3>
+                    <p class="text-blue-700 text-sm">Pediatra</p>
+                    <button onclick="openModal('Dra. Ana López','Pediatría')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://elcomercio.pe/resizer/xcBkowwUFqn5YlR6ZcndJyis43Y=/1200x1200/smart/filters:format(jpeg):quality(75)/arc-anglerfish-arc2-prod-elcomercio.s3.amazonaws.com/public/GNHHDWLAVVF6VAE4GLHNQ35SOE.jpg"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Miguel Torres</h3>
+                    <p class="text-blue-700 text-sm">Pediatra</p>
+                    <button onclick="openModal('Dr. Miguel Torres','Pediatría')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://grupomedicosanjose.com/hermosillo/wp-content/uploads/sites/7/2024/05/hilda-luz-flores-tapia-1024x683.jpg"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Sofía Ramírez</h3>
+                    <p class="text-blue-700 text-sm">Pediatra</p>
+                    <button onclick="openModal('Dra. Sofía Ramírez','Pediatría')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://png.pngtree.com/png-vector/20250415/ourmid/pngtree-female-doctor-portrait-in-white-png-image_15971053.png"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Daniela Flores</h3>
+                    <p class="text-blue-700 text-sm">Pediatra</p>
+                    <button onclick="openModal('Dra. Daniela Flores','Pediatría')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+            </div>
+
+            <!-- MEDICINA GENERAL -->
+            <h2 class="text-xl font-bold text-blue-700 mb-4">Medicina General</h2>
+            <div class="grid md:grid-cols-4 gap-6 mb-10">
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRet4uJx7bllZyDW2lP1ccUcAwFx4EY_WtDAg&s"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Luis Martínez</h3>
+                    <p class="text-blue-700 text-sm">Médico General</p>
+                    <button
+                        onclick="openModal('Dr. Luis Martínez','Medicina General')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://pixel-p3.s3.us-east-1.amazonaws.com/doctor/avatar/55ea041e/55ea041e-eb4e-42c7-a4ca-4ebd73c1beb7_medium_square.jpg"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Elena Vargas</h3>
+                    <p class="text-blue-700 text-sm">Médico General</p>
+                    <button
+                        onclick="openModal('Dra. Elena Vargas','Medicina General')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://eldoce.tv/resizer/v2/conmocion-por-la-muerte-del-dr-mcsteamy-de-greys-anatomy-el-comunicado-oficial-SOS7HYMLEJAJBOYD6YN7CDJXGA.jpg?auth=b31c514874828f374ceb9f67d752397ed7c8c79acb38c8b90c2544cdeec72bc9&width=767"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Jorge Ramírez</h3>
+                    <p class="text-blue-700 text-sm">Médico General</p>
+                    <button
+                        onclick="openModal('Dr. Jorge Ramírez','Medicina General')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbJj8AppCnaHgPN_xGbi17hWFmPYIwgOovBg&s"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dr. Ricardo Gómez</h3>
+                    <p class="text-blue-700 text-sm">Médico General</p>
+                    <button
+                        onclick="openModal('Dr. Ricardo Gómez','Medicina General')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+            </div>
+            <!-- GINECOLOGÍA -->
+            <h2 class="text-xl font-bold text-blue-700 mb-4">Ginecología</h2>
+            <div class="grid md:grid-cols-4 gap-6 mb-10">
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://img.freepik.com/foto-gratis/doctora-hospital_23-2148827760.jpg?semt=ais_hybrid&w=740&q=80"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Mariana Castillo</h3>
+                    <p class="text-blue-700 text-sm">Ginecóloga</p>
+                    <button
+                        onclick="openModal('Dra. Mariana Castillo','Ginecología')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://policlinica-granada.com/wp-content/uploads/2015/02/DOCTORA.png"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Fernanda Ruiz</h3>
+                    <p class="text-blue-700 text-sm">Ginecóloga</p>
+                    <button onclick="openModal('Dra. Fernanda Ruiz','Ginecología')" class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBhEJZZ3nN6w5o4sWRAW2xTy-EQcfwHYAQng&s"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Valeria Mendoza</h3>
+                    <p class="text-blue-700 text-sm">Ginecóloga</p>
+                    <button
+                        onclick="openModal('Dra. Valeria Mendoza','Ginecología')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+
+                <div class="card bg-white p-6 border rounded-xl text-center">
+                    <img
+                        src="https://360.topdoctors.es/wp-content/uploads/elementor/thumbs/Soluciones-doctor-img-banner-qefedav4xsicnlq3umts309ds8oqpt0ys713c6geuy.png"
+                        class="w-24 h-24 mx-auto rounded-full mb-4" />
+                    <h3 class="font-bold">Dra. Daniela Herrera</h3>
+                    <p class="text-blue-700 text-sm">Ginecóloga</p>
+                    <button
+                        onclick="openModal('Dra. Daniela Herrera','Ginecología')"
+                        class="mt-3 text-blue-700 text-sm">
+                        Ver CV →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODAL -->
+        <div id="modal" class="fixed inset-0 hidden bg-black/50 flex items-center justify-center">
+            <div class="bg-white p-8 rounded-xl max-w-lg w-full">
+                <h2 id="modalTitle" class="text-xl font-bold text-blue-700 mb-3"></h2>
+                <p id="modalEspecialidad" class="text-sm text-slate-600 mb-3"></p>
+
+                <h3 class="font-semibold">Formación Académica</h3>
+                <ul class="text-sm text-slate-500 list-disc pl-5">
+                    <li>Licenciatura en Medicina - UNAM</li>
+                    <li>Especialidad médica certificada</li>
+                    <li>Diplomado en actualización clínica</li>
+                </ul>
+
+                <h3 class="font-semibold mt-3">Experiencia Profesional</h3>
+                <ul class="text-sm text-slate-500 list-disc pl-5">
+                    <li>Hospital General</li>
+                    <li>Clínica privada</li>
+                    <li>10+ años de experiencia</li>
+                </ul>
+
+                <h3 class="font-semibold mt-3">Certificaciones</h3>
+                <ul class="text-sm text-slate-500 list-disc pl-5">
+                    <li>Cédula profesional vigente</li>
+                    <li>Certificación médica nacional</li>
+                </ul>
+
+                <h3 class="font-semibold mt-3">Horario</h3>
+                <p class="text-sm text-slate-500">Lunes a viernes de 9:00 a 17:00 hrs</p>
+
+                <button onclick="closeModal()" class="mt-6 bg-blue-700 text-white px-6 py-2 rounded-lg w-full">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="bg-white border-t py-12">
+            <div class="max-w-7xl mx-auto px-10 grid md:grid-cols-3 gap-10 text-sm">
+                <!-- INFO -->
+                <div>
+                    <h3 class="text-blue-700 font-bold text-lg mb-4">Hospital San Rafael</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Brindamos atención médica integral con tecnología moderna y calidad humana, comprometidos con la
+                        salud de nuestros pacientes.
+                    </p>
+                </div>
+
+                <!-- CONTACTO -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Contacto</h3>
+                    <p class="text-slate-600">📍 Ciudad de México</p>
+                    <p class="text-slate-600 mt-2">📞 +52 55 1234 5678</p>
+                    <p class="text-slate-600 mt-2">✉️ contacto@sanrafael.com</p>
+                </div>
+
+                <!-- NAVEGACIÓN -->
+                <div>
+                    <h3 class="font-semibold text-slate-800 mb-4">Enlaces rápidos</h3>
+                    <div class="flex flex-col gap-2 text-slate-600">
+                        <a href="index.html" class="hover:text-blue-700">Inicio</a>
+                        <a href="servicios.html" class="hover:text-blue-700">Servicios</a>
+                        <a href="medicos.html" class="hover:text-blue-700">Médicos</a>
+                        <a href="citas.html" class="hover:text-blue-700">Citas</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COPY -->
+            <div class="text-center text-slate-400 text-xs mt-10">
+                © 2026 Hospital San Rafael — Todos los derechos reservados
+            </div>
+        </footer>
+
+        <script>
+            function openModal(nombre, especialidad) {
+                document.getElementById("modalTitle").innerText = nombre;
+                document.getElementById("modalEspecialidad").innerText = especialidad;
+                document.getElementById("modal").classList.remove("hidden");
+            }
+            function closeModal() {
+                document.getElementById("modal").classList.add("hidden");
+            }
+
+            // NAVBAR SCROLL
+            let last = 0;
+            const navbar = document.getElementById("navbar");
+
+            window.addEventListener("scroll", () => {
+                let current = window.pageYOffset;
+                navbar.style.transform = current > last && current > 80 ? "translateY(-100%)" : "translateY(0)";
+                last = current;
+            });
+        </script>
+    </body>
+</html>
